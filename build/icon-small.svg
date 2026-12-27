@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<mask id="m"><path d="M70 254L355 126L669 254L954 126L954 770L669 898L355 770L70 898Z" fill="#fff" stroke="#fff" stroke-width="60" stroke-linejoin="round"/></mask>
+<g mask="url(#m)"><path fill="#3274e6" d="M0 0H1024V1024H0Z"/><path fill="#1f58c9" d="M0 0H669V1024H0Z"/><path fill="#4386f2" d="M0 0H355V1024H0Z"/></g>
+<path d="M214 672 506 372M506 372 806 640" fill="none" stroke="#fff" stroke-width="78" stroke-linecap="round"/>
+<g fill="#fff"><circle cx="214" cy="672" r="94"/><circle cx="506" cy="372" r="106"/><circle cx="806" cy="640" r="94"/></g>
+</svg>

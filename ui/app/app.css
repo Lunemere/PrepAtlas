@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@import "@xyflow/react/dist/style.css";
+
+:root {
+  color-scheme: light;
+  /* 底板是稍带灰的白，内容是纯白；彩色只留给按钮、状态和小图标 */
+  --bg: #f4f5f7; --panel: #ffffff; --panel2: #fafafb; --raised: #ffffff; --line: #e5e7eb; --line2: #c8ccd3;
+  --ink: #1a1d23; --ink2: #525964; --ink3: #656c78;
+  --accent: #2560d0; --accent-ink: #ffffff; --accent-soft: #e9f0fd; --accent-text: #1d4fb0;
+  --amber: #98480c; --amber-soft: #fdeee0; --red: #b3322a; --red-soft: #fbe9e7;
+  /* 四类内容的图标颜色：文档石墨灰，题目蓝（主色），知识卡紫红，题型赭黄 */
+  --doc: #4e5a6b; --doc-soft: #edeff3; --card: #8c3a77; --card-soft: #f7ebf4; --play: #83590b; --play-soft: #faf1dd;
+  --sheet: 0 1px 2px rgb(20 24 34 / .04), 0 4px 16px rgb(20 24 34 / .04); --lift: 0 1px 2px rgb(20 24 34 / .12); --shadow: 0 2px 6px rgb(20 24 34 / .08), 0 20px 56px rgb(20 24 34 / .2);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #121316; --panel: #1b1d20; --panel2: #212327; --raised: #30343a; --line: #2d3035; --line2: #4a4e56;
+    --ink: #e8eaed; --ink2: #b1b6be; --ink3: #9ba1ab;
+    --accent: #7fadf8; --accent-ink: #0b1c38; --accent-soft: #1c2c47; --accent-text: #a5c6fb;
+    --amber: #f0a873; --amber-soft: #3c2717; --red: #f0938a; --red-soft: #3b2220;
+    --doc: #b4bdca; --doc-soft: #2a2e35; --card: #dfa0cc; --card-soft: #382433; --play: #dfb968; --play-soft: #352b17;
+    --sheet: 0 0 0 1px rgb(255 255 255 / .015), 0 6px 20px rgb(0 0 0 / .25); --lift: 0 1px 2px rgb(0 0 0 / .4); --shadow: 0 20px 56px rgb(0 0 0 / .6);
+  }
+}
+@theme inline {
+  --color-bg: var(--bg); --color-panel: var(--panel); --color-panel2: var(--panel2); --color-raised: var(--raised); --color-line: var(--line); --color-line2: var(--line2);
+  --color-ink: var(--ink); --color-ink2: var(--ink2); --color-ink3: var(--ink3);
+  --color-accent: var(--accent); --color-accent-ink: var(--accent-ink); --color-accent-soft: var(--accent-soft); --color-accent-text: var(--accent-text);
+  --color-amber: var(--amber); --color-amber-soft: var(--amber-soft); --color-red: var(--red); --color-red-soft: var(--red-soft);
+  --color-doc: var(--doc); --color-doc-soft: var(--doc-soft); --color-card: var(--card); --color-card-soft: var(--card-soft); --color-play: var(--play); --color-play-soft: var(--play-soft);
+  --radius-md: 8px; --radius-lg: 12px; --radius-xl: 14px;
+  --shadow-sheet: var(--sheet); --shadow-lift: var(--lift); --shadow-pop: var(--shadow);
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, "SF Mono", Menlo, "Noto Sans Mono CJK SC", monospace;
+}
+@layer base {
+  html, body, #root { height: 100%; }
+  body { background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.5; overflow: hidden; }
+  button { cursor: pointer; } button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  textarea, input, select { font: inherit; }
+  summary { border-radius: 4px; }
+  dialog { color: inherit; } dialog::backdrop { background: rgb(16 19 26 / .42); }
+  ::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+}
+/* 顶栏兼作窗口标题栏：空白处可以拖动窗口，右侧给系统的最小化、关闭按钮留出位置 */
+.titlebar { -webkit-app-region: drag; padding-left: calc(env(titlebar-area-x, 0px) + 12px); padding-right: calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw) + 10px); }
+.titlebar > *, dialog, [popover] { -webkit-app-region: no-drag; } .titlebar > .drag { -webkit-app-region: drag; }
+@keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.985) } } @keyframes fade { from { opacity: 0 } }
+dialog[open] { animation: pop .16s cubic-bezier(.2, .8, .3, 1); } dialog[open]::backdrop { animation: fade .16s; } .rise { animation: pop .18s cubic-bezier(.2, .8, .3, 1); }
+/* 正文排版 */
+.md { font-size: 15px; line-height: 1.8; overflow-wrap: anywhere; }
+.md > :first-child { margin-top: 0; } .md > :last-child { margin-bottom: 0; }
+.md p, .md ul, .md ol, .md blockquote, .md table, .md pre { margin: .7em 0; }
+.md h1 { font-size: 1.4em; font-weight: 700; margin: 1.2em 0 .5em; line-height: 1.35; } .md h2 { font-size: 1.22em; font-weight: 650; margin: 1.3em 0 .5em; line-height: 1.4; } .md h3 { font-size: 1.06em; font-weight: 650; margin: 1.1em 0 .4em; } .md h4 { font-weight: 650; margin: 1em 0 .3em; }
+.md ul { list-style: disc; padding-left: 1.5em; } .md ol { list-style: decimal; padding-left: 1.6em; } .md li { margin: .25em 0; }
+.md blockquote { border-left: 3px solid var(--line2); padding-left: .9em; color: var(--ink2); }
+.md table { border-collapse: collapse; display: block; overflow-x: auto; max-width: 100%; } .md th, .md td { border: 1px solid var(--line); padding: .4em .8em; } .md th { background: var(--panel2); font-weight: 600; }
+.md code { font-family: var(--font-mono); font-size: .88em; background: var(--panel2); padding: .1em .35em; border-radius: 4px; } .md pre { background: var(--panel2); padding: .8em 1em; border-radius: 6px; overflow-x: auto; } .md pre code { background: none; padding: 0; }
+.md a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; }
+.md img { max-width: min(100%, 520px); max-height: 420px; margin: .4em 0; background: #fff; border-radius: 4px; cursor: zoom-in; display: block; }
+.md hr { border: 0; border-top: 1px solid var(--line); margin: 1.4em 0; }
+.md .katex-display { overflow-x: auto; overflow-y: hidden; padding: .2em 0; margin: .8em 0; } .md .katex { font-size: 1.1em; } .katex .kp { font-family: var(--font-sans); font-size: calc(1em / 1.1); }
+.md .katex-error { color: var(--red) !important; font-family: var(--font-mono); font-size: .88em; background: var(--red-soft); padding: 0 .3em; border-radius: 4px; }
+.md-sm { font-size: 13.5px; line-height: 1.7; } .md-sm p, .md-sm ul, .md-sm ol { margin: .45em 0; }
+.md-inline, .md-inline .md, .md-inline p { display: inline; margin: 0; font-size: inherit; line-height: inherit; } .md-inline .katex { font-size: 1em; } .md-inline .kp { font-size: 1em; }
+.pg { display: flex; align-items: center; gap: .7em; color: var(--ink3); font-size: 12px; margin: 1.4em 0 .8em; } .pg::after { content: ""; flex: 1; border-top: 1px dashed var(--line2); }
+.gutter { scrollbar-gutter: stable; }
+/* 单行，右端渐隐。省略号会把公式的上下标漏在外面 */
+.fade { overflow-x: clip; white-space: nowrap; mask-image: linear-gradient(to right, #000 calc(100% - 1.6em), transparent); }
+.scroll { overflow: auto; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
+.react-flow { --xy-background-color: var(--panel2); --xy-edge-stroke: var(--line2); --xy-edge-label-background-color: var(--panel); --xy-edge-label-color: var(--ink2); --xy-controls-button-background-color: var(--panel); --xy-controls-button-color: var(--ink); --xy-controls-button-border-color: var(--line); --xy-controls-button-background-color-hover: var(--panel2); }
+.react-flow__attribution { opacity: .5; }
+@keyframes blink { 50% { opacity: .25 } } .caret::after { content: ""; display: inline-block; width: .5em; height: 1em; vertical-align: -.15em; background: var(--accent); animation: blink 1s steps(2) infinite; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

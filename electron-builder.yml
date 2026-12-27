@@ -1,0 +1,20 @@
+# 应用 ID 在首次公开发布前可以更改，之后不要再改
+appId: app.prepatlas.desktop
+productName: PrepAtlas
+copyright: Copyright © 2026 PrepAtlas contributors
+directories: { output: release, buildResources: build }
+files: [out/**/*, package.json, LICENSE]
+extraResources: [{ from: build/THIRD_PARTY_LICENSES.txt, to: THIRD_PARTY_LICENSES.txt }]
+electronLanguages: [zh-CN, en-US]
+npmRebuild: false
+win:
+  icon: build/icon.ico
+  target: [{ target: nsis, arch: [x64] }, { target: zip, arch: [x64] }]
+  artifactName: PrepAtlas-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  artifactName: PrepAtlas-Setup-${version}.${ext}
+  deleteAppDataOnUninstall: false
+  installerLanguages: [zh_CN, en_US]

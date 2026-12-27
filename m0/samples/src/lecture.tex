@@ -1,0 +1,31 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{xeCJK,tikz}\usetikzlibrary{automata,positioning}
+\setCJKmainfont[Path=/mnt/c/Windows/Fonts/]{simhei.ttf}\setCJKsansfont[Path=/mnt/c/Windows/Fonts/]{simhei.ttf}
+\setbeamertemplate{footline}[frame number]\usetheme{Madrid}
+\begin{document}
+\begin{frame}{4.1 条件概率与全概率公式}
+\textbf{定义}\quad 设 $P(B)>0$，则 $P(A\mid B)=\dfrac{P(AB)}{P(B)}$。
+\medskip\par\textbf{全概率公式}\quad 若 $B_1,\dots,B_n$ 构成完备事件组且 $P(B_i)>0$，则
+\[P(A)=\sum_{i=1}^{n}P(B_i)P(A\mid B_i).\]
+\textbf{贝叶斯公式}\quad \[P(B_k\mid A)=\frac{P(B_k)P(A\mid B_k)}{\sum_{i=1}^{n}P(B_i)P(A\mid B_i)}.\]
+\end{frame}
+\begin{frame}{4.2 马尔可夫链的定义}
+\textbf{马氏性（无后效性）}\quad 对任意 $n\ge 0$ 及状态 $i_0,\dots,i_{n-1},i,j$，
+\[P(X_{n+1}=j\mid X_n=i,X_{n-1}=i_{n-1},\dots,X_0=i_0)=P(X_{n+1}=j\mid X_n=i)=p_{ij}.\]
+转移矩阵 $\mathbf P=(p_{ij})$ 满足 $p_{ij}\ge 0$，$\sum_{j}p_{ij}=1$。
+\begin{center}\begin{tabular}{|c|c|c|}\hline 天气 & 明天晴 & 明天雨\\\hline 今天晴 & 0.8 & 0.2\\\hline 今天雨 & 0.4 & 0.6\\\hline\end{tabular}\end{center}
+\end{frame}
+\begin{frame}{4.2 马尔可夫链的定义（续）：状态转移图}
+\begin{center}\begin{tikzpicture}[->,node distance=3.2cm,thick]
+\node[state](a){晴};\node[state,right=of a](b){雨};
+\path(a)edge[loop left]node{0.8}(a)(a)edge[bend left]node[above]{0.2}(b)(b)edge[bend left]node[below]{0.4}(a)(b)edge[loop right]node{0.6}(b);
+\end{tikzpicture}\end{center}
+例：今天晴，后天也晴的概率为 $0.8\times0.8+0.2\times0.4=0.72$。
+\end{frame}
+\begin{frame}{4.3 C-K 方程与平稳分布}
+\textbf{Chapman--Kolmogorov 方程}\quad \[p_{ij}^{(m+n)}=\sum_{k\in S}p_{ik}^{(m)}p_{kj}^{(n)},\qquad \mathbf P^{(n)}=\mathbf P^{n}.\]
+\textbf{平稳分布}\quad 若 $\boldsymbol\pi=(\pi_i)$ 满足 \[\boldsymbol\pi\mathbf P=\boldsymbol\pi,\quad \sum_{i}\pi_i=1,\quad \pi_i\ge0,\]
+则称 $\boldsymbol\pi$ 为平稳分布。
+\textcolor{red}{注意：}有限状态不可约链必有唯一平稳分布；要使 $\lim_{n\to\infty}p_{ij}^{(n)}=\pi_j$ 还需非周期。
+\end{frame}
+\end{document}

@@ -1,0 +1,13 @@
+# 本地设计文档，不提交
+raw/
+
+# 依赖与构建产物
+node_modules/
+out/
+dist/
+release/
+*.log
+
+# M0 验证的样例产物与运行结果
+m0/samples/build/
+build/THIRD_PARTY_LICENSES.txt

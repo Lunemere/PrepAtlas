@@ -1,0 +1,1 @@
+{ "name": "prepatlas-m0", "private": true, "type": "module", "dependencies": { "katex": "0.16.11" } }

@@ -1,0 +1,23 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,xeCJK,tikz}\usetikzlibrary{automata,positioning}\usepackage[a5paper,margin=1.6cm]{geometry}
+\setCJKmainfont[Path=/mnt/c/Windows/Fonts/]{simsun.ttc}\setlength\parindent{0pt}\setlength\parskip{8pt}
+\begin{document}
+\begin{center}{\large 2023 学年第一学期《概率论》期末试卷}\end{center}
+\textbf{一、}（15 分）某厂由甲、乙两台机器生产同种零件，产量分别占 $60\%$ 和 $40\%$，次品率分别为 $2\%$ 和 $5\%$。现从全部产品中任取一件。\par
+（1）求取到次品的概率；\par（2）已知取到的是次品，求它由甲机器生产的概率。
+
+\textbf{二、}（20 分）设随机变量 $X$ 的概率密度为
+\[f(x)=\begin{cases}c\,x^{2},&0<x<2,\\0,&\text{其他}.\end{cases}\]
+（1）求常数 $c$；\par（2）求 $E(X)$ 与 $P\left(X>1\right)$。
+
+\textbf{三、}（25 分）设齐次马尔可夫链 $\{X_n,\,n\ge0\}$ 的状态空间为 $S=\{1,2,3\}$，一步转移矩阵为
+\newpage
+\[\mathbf P=\begin{pmatrix}\frac12&\frac12&0\\[3pt]\frac14&\frac12&\frac14\\[3pt]0&\frac12&\frac12\end{pmatrix},\]
+状态转移图如下：
+\begin{center}\begin{tikzpicture}[->,node distance=2cm,thick]
+\node[state](a){1};\node[state,right=of a](b){2};\node[state,right=of b](c){3};
+\path(a)edge[loop above]node{$\frac12$}(a)(b)edge[loop above]node{$\frac12$}(b)(c)edge[loop above]node{$\frac12$}(c)
+(a)edge[bend left]node[above]{$\frac12$}(b)(b)edge[bend left]node[below]{$\frac14$}(a)(b)edge[bend left]node[above]{$\frac14$}(c)(c)edge[bend left]node[below]{$\frac12$}(b);
+\end{tikzpicture}\end{center}
+（1）求 $P(X_2=3\mid X_0=1)$；\par（2）求该链的平稳分布 $\boldsymbol\pi$；\par（3）判断 $\lim_{n\to\infty}p_{ij}^{(n)}$ 是否存在，并说明理由。
+\end{document}
